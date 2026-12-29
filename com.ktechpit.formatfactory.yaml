@@ -1,6 +1,6 @@
 app-id: com.ktechpit.formatfactory
 runtime: org.kde.Platform
-runtime-version: '6.10'
+runtime-version: '6.11'
 sdk: org.kde.Sdk
 command: formatfactory
 finish-args:
@@ -8,8 +8,9 @@ finish-args:
   - --share=ipc
   - --socket=fallback-x11
   - --socket=wayland
+  - --socket=pulseaudio
   - --device=dri
-  - --env=INSTALL_TYPE=flatpak
+  - --filesystem=xdg-videos/FormatFactory:create
 
 modules:
   - shared-modules/squashfs-tools/squashfs-tools.json
@@ -22,22 +23,10 @@ modules:
       - cp -r squashfs-root/usr/share/icons ${FLATPAK_DEST}/share/
       - install -Dm644 squashfs-root/usr/share/applications/com.ktechpit.formatfactory.desktop ${FLATPAK_DEST}/share/applications/com.ktechpit.formatfactory.desktop
       - desktop-file-edit --set-icon=${FLATPAK_ID} ${FLATPAK_DEST}/share/applications/com.ktechpit.formatfactory.desktop
-      - install -Dm644 squashfs-root/usr/share/metainfo/com.ktechpit.formatfactory.appdata.xml ${FLATPAK_DEST}/share/metainfo/com.ktechpit.formatfactory.metainfo.xml
+      - install -Dm644 squashfs-root/usr/share/metainfo/com.ktechpit.formatfactory.metainfo.xml ${FLATPAK_DEST}/share/metainfo/com.ktechpit.formatfactory.metainfo.xml
     sources:
-      # =========================
-      # x86_64 (amd64) — stable
-      # =========================
       - type: file
-        url: https://api.snapcraft.io/api/v1/snaps/download/VHkjlTHdKSgkkl65bX4FOUKxefYapalV_37.snap
-        sha256: 4661bdc97cc43c93abfe4e55db59d1ee2bd1e4b028f4366eda0aeeb4577460df
+        url: https://api.snapcraft.io/api/v1/snaps/download/VHkjlTHdKSgkkl65bX4FOUKxefYapalV_40.snap
+        sha256: a4c24f724d8164a70ddaf3c099841d02cd4f02b96c95d8d61e50bbb0cb8ebaec
         only-arches:
           - x86_64
-
-      # =========================
-      # arm64 (aarch64) — stable
-      # =========================
-      - type: file
-        url: https://api.snapcraft.io/api/v1/snaps/download/VHkjlTHdKSgkkl65bX4FOUKxefYapalV_38.snap
-        sha256: fb33c5327769f7a5356e07d01a36170a04c854e386511ef553ede0f7746e1606
-        only-arches:
-          - aarch64
