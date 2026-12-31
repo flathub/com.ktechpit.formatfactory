@@ -10,7 +10,6 @@ finish-args:
   - --socket=wayland
   - --socket=pulseaudio
   - --device=dri
-  - --filesystem=xdg-videos/FormatFactory:create
 
 modules:
   - shared-modules/squashfs-tools/squashfs-tools.json
@@ -26,7 +25,7 @@ modules:
       - install -Dm644 squashfs-root/usr/share/metainfo/com.ktechpit.formatfactory.metainfo.xml ${FLATPAK_DEST}/share/metainfo/com.ktechpit.formatfactory.metainfo.xml
     sources:
       - type: file
-        url: https://api.snapcraft.io/api/v1/snaps/download/VHkjlTHdKSgkkl65bX4FOUKxefYapalV_40.snap
-        sha256: a4c24f724d8164a70ddaf3c099841d02cd4f02b96c95d8d61e50bbb0cb8ebaec
+        url: https://api.snapcraft.io/api/v1/snaps/download/VHkjlTHdKSgkkl65bX4FOUKxefYapalV_42.snap
+        sha256: 2aedda393102aa0fe43f0e3ea918d49513860b7f7ebe38d873bb2e7e2deb5462
         only-arches:
           - x86_64
